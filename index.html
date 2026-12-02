@@ -6,18 +6,20 @@
 <title>System Przychodni</title>
 <style>
 :root {
-    --primary: #1e4b75;
-    --primary-soft: #e9f1f8;
+    --primary: #1d4e78;
+    --primary-soft: #e9f2f9;
     --border: #ccd6e0;
     --bg: #f3f5f8;
     --surface: #ffffff;
     --text: #1f2933;
-    --muted: #5a6978;
+    --muted: #5a6877;
     --danger: #a63434;
     --success: #246b43;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -56,11 +58,18 @@ main {
     margin-bottom: 12px;
 }
 
-h2 { margin: 0 0 10px; font-size: 16px; }
-h3 { margin: 0 0 8px; font-size: 14px; }
+h2 {
+    margin: 0 0 10px;
+    font-size: 16px;
+}
 
-/* Nawigacja i paski narzędzi */
-.nav {
+h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+/* Zakładki i paski narzędzi */
+.tabs {
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
@@ -78,29 +87,29 @@ h3 { margin: 0 0 8px; font-size: 14px; }
     margin-bottom: 10px;
 }
 
-.toolbar-controls {
+.toolbar-fields {
     display: flex;
     gap: 10px;
     flex-wrap: wrap;
     flex: 1;
 }
 
-.toolbar-controls > div {
+.toolbar-fields > div {
     flex: 1;
     min-width: 180px;
 }
 
-.checkbox-row {
+.checkbox-filter {
     display: inline-flex;
     align-items: center;
     gap: 6px;
-    margin: 2px 0 10px;
+    margin: 0 0 10px;
     font-size: 13px;
     font-weight: 600;
     cursor: pointer;
 }
 
-.checkbox-row input[type="checkbox"] {
+.checkbox-filter input[type="checkbox"] {
     width: auto;
     margin: 0;
 }
@@ -123,9 +132,18 @@ button.secondary {
     border-color: var(--border);
 }
 
-button.danger { background: var(--danger); }
-button.success { background: var(--success); }
-button.sm { padding: 5px 10px; font-size: 12px; }
+button.danger {
+    background: var(--danger);
+}
+
+button.success {
+    background: var(--success);
+}
+
+button.sm {
+    padding: 5px 10px;
+    font-size: 12px;
+}
 
 /* Formularze */
 label {
@@ -166,7 +184,7 @@ textarea.large {
     flex-wrap: wrap;
 }
 
-/* Wiersze list */
+/* Listy rekordów */
 .list-row {
     display: flex;
     justify-content: space-between;
@@ -180,7 +198,7 @@ textarea.large {
 }
 
 .list-row[data-archived="true"] {
-    background: #f7f8fa;
+    background: #f6f8fa;
     opacity: 0.72;
 }
 
@@ -208,10 +226,20 @@ textarea.large {
     margin-right: 4px;
 }
 
-.tag.arch { background: #e8ecf0; color: var(--muted); }
-.tag.wait { background: #fdf2d6; color: #875600; }
+.tag.arch {
+    background: #e7ebf0;
+    color: var(--muted);
+}
 
-.muted { color: var(--muted); font-size: 12px; }
+.tag.wait {
+    background: #fdf2d6;
+    color: #875600;
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
 
 .notice {
     background: #e6f4ec;
@@ -223,34 +251,13 @@ textarea.large {
     margin-bottom: 10px;
 }
 
-/* Ekran autoryzacji */
+/* Autoryzacja */
 .auth-box {
     max-width: 450px;
     margin: 26px auto;
 }
 
-.role-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-    margin: 6px 0 12px;
-}
-
-.role-btn {
-    background: #eef2f6;
-    color: var(--text);
-    border: 1px solid var(--border);
-    padding: 7px 6px;
-    font-size: 12.5px;
-}
-
-.role-btn.active {
-    background: var(--primary);
-    color: #fff;
-    border-color: var(--primary);
-}
-
-/* Obsługa wizyty: blok obowiązkowy i moduły opcjonalne */
+/* Obsługa wizyty: blok zintegrowany i moduły opcjonalne */
 .integrated-block {
     border: 2px solid var(--primary);
     border-radius: 5px;
@@ -291,12 +298,12 @@ textarea.large {
     gap: 4px;
 }
 
-.visit-item {
+.visit-card {
     border: 1px solid var(--border);
     border-radius: 3px;
     background: #fff;
     font-size: 12.5px;
-    line-height: 1.24;
+    line-height: 1.22;
 }
 
 .visit-head {
@@ -310,10 +317,10 @@ textarea.large {
 }
 
 .visit-body {
-    padding: 4px 7px;
+    padding: 3px 7px;
 }
 
-.h-row {
+.h-line {
     margin: 0;
     padding: 1px 0;
 }
@@ -324,7 +331,7 @@ textarea.large {
     border-left: 2px solid var(--border);
 }
 
-/* Szczegóły zlecenia laboranta */
+/* Szczegóły zlecenia (Panel Laboranta) */
 .detail-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -341,12 +348,18 @@ textarea.large {
     line-height: 1.38;
 }
 
-.detail-box div { margin-bottom: 2px; }
+.detail-box div {
+    margin-bottom: 2px;
+}
 
 @media (max-width: 620px) {
-    .list-row { flex-direction: column; align-items: stretch; }
-    .row-actions { justify-content: flex-end; }
-    .role-grid { grid-template-columns: repeat(2, 1fr); }
+    .list-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .row-actions {
+        justify-content: flex-end;
+    }
 }
 </style>
 </head>
@@ -361,10 +374,10 @@ textarea.large {
 
 <script>
 /* ==================================================
-   1. RELACYJNA BAZA DANYCH (SYMULACJA JSON)
+   1. SYMULACJA RELACYJNEJ BAZY DANYCH (JSON)
 ================================================== */
 
-const STORAGE_KEY = 'przychodnia_rel_mockup_v2';
+const STORAGE_KEY = 'przychodnia_mockup_rel_v3';
 
 const seedDB = {
     pacjenci: [
@@ -438,7 +451,7 @@ const seedDB = {
         { id_uzytkownika: 'U05', login: 'jan', haslo: 'pacjent1', rola: 'patient', id_powiazane: 'P101' }
     ],
 
-    // Zapisy na wizyty bez kalendarza i siatki godzin
+    // Zapisy na wizyty — bez kalendarza i godzin
     zapisy: [
         {
             id_zapisu: 'ZAP401',
@@ -466,7 +479,7 @@ const seedDB = {
             wywiad: 'Pacjent zgłasza okresowe bóle głowy rano oraz pomiary ciśnienia 150/95 mmHg.',
             diagnoza: 'Nadciśnienie tętnicze samoistne',
             kod_icd10: 'I10',
-            zalecenia: 'Codzienny pomiar ciśnienia, ograniczenie sodu w diecie.'
+            zalecenia: 'Codzienny pomiar ciśnienia, dieta z ograniczeniem sodu.'
         },
         {
             id_wizyty: 'W488',
@@ -560,7 +573,6 @@ const seedDB = {
 
 let db = loadDB();
 let currentUser = null;
-let selectedLoginRole = 'manager';
 let rxSeq = 0;
 let labSeq = 0;
 
@@ -576,7 +588,9 @@ function saveDB() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
 }
 
-function el(id) { return document.getElementById(id); }
+function el(id) {
+    return document.getElementById(id);
+}
 
 function esc(val = '') {
     return String(val).replace(/[&<>"']/g, c => ({
@@ -584,10 +598,21 @@ function esc(val = '') {
     }[c]));
 }
 
-function getPatient(id) { return db.pacjenci.find(p => p.id_pacjenta === id); }
-function getDoctor(id) { return db.lekarze.find(d => d.id_lekarza === id); }
-function fullName(o) { return o ? `${o.imie} ${o.nazwisko}` : '—'; }
-function nextId(prefix) { return prefix + Date.now().toString().slice(-5) + Math.floor(Math.random() * 10); }
+function getPatient(id) {
+    return db.pacjenci.find(p => p.id_pacjenta === id);
+}
+
+function getDoctor(id) {
+    return db.lekarze.find(d => d.id_lekarza === id);
+}
+
+function fullName(o) {
+    return o ? `${o.imie} ${o.nazwisko}` : '—';
+}
+
+function nextId(prefix) {
+    return prefix + Date.now().toString().slice(-5) + Math.floor(Math.random() * 10);
+}
 
 function roleLabel(role) {
     return {
@@ -613,34 +638,29 @@ function renderSessionBar() {
 
 function renderLogin() {
     renderSessionBar();
-    const roles = [
-        ['manager', 'Kierownik'],
-        ['assistant', 'Asystent'],
-        ['doctor', 'Lekarz'],
-        ['lab', 'Laborant'],
-        ['patient', 'Pacjent']
-    ];
-
     el('app').innerHTML = `
         <section class="panel auth-box">
             <h2>Logowanie do systemu</h2>
-            <label style="margin-top:0">Wybierz rolę *</label>
-            <div class="role-grid">
-                ${roles.map(([key, label]) => `
-                    <button type="button"
-                        class="role-btn ${selectedLoginRole === key ? 'active' : ''}"
-                        onclick="selectLoginRole('${key}')">${label}</button>
-                `).join('')}
-            </div>
-
             <form onsubmit="handleLogin(event)">
-                <label>Login *</label>
+                <label for="loginRole">Rola *</label>
+                <select id="loginRole" required>
+                    <option value="">— Wybierz rolę —</option>
+                    <option value="manager">Kierownik</option>
+                    <option value="assistant">Asystent</option>
+                    <option value="doctor">Lekarz</option>
+                    <option value="lab">Laborant</option>
+                    <option value="patient">Pacjent</option>
+                </select>
+
+                <label for="loginInput">Login *</label>
                 <input id="loginInput" required autocomplete="username">
-                <label>Hasło *</label>
+
+                <label for="passInput">Hasło *</label>
                 <input id="passInput" type="password" required autocomplete="current-password">
+
                 <div class="form-actions">
-                    <button type="submit">Zaloguj jako ${esc(roleLabel(selectedLoginRole))}</button>
-                    <button type="button" class="secondary" onclick="renderPatientRegister()">Zarejestruj konto pacjenta</button>
+                    <button type="submit">Zaloguj się</button>
+                    <button type="button" class="secondary" onclick="renderPatientRegister()">Zarejestruj konto (Pacjent)</button>
                 </div>
             </form>
 
@@ -651,17 +671,14 @@ function renderLogin() {
     `;
 }
 
-function selectLoginRole(role) {
-    selectedLoginRole = role;
-    renderLogin();
-}
-
 function handleLogin(e) {
     e.preventDefault();
+    const rola = el('loginRole').value;
     const login = el('loginInput').value.trim();
     const haslo = el('passInput').value;
+
     const found = db.uzytkownicy.find(u =>
-        u.rola === selectedLoginRole && u.login === login && u.haslo === haslo
+        u.rola === rola && u.login === login && u.haslo === haslo
     );
 
     if (!found) {
@@ -714,7 +731,7 @@ function renderPatientRegister() {
                     </div>
                 </div>
                 <div class="form-actions">
-                    <button type="submit">Utwórz konto pacjenta</button>
+                    <button type="submit">Zarejestruj konto pacjenta</button>
                     <button type="button" class="secondary" onclick="renderLogin()">Powrót do logowania</button>
                 </div>
             </form>
@@ -732,7 +749,7 @@ function handlePatientRegister(e) {
         return;
     }
     if (db.pacjenci.some(p => p.pesel === pesel)) {
-        alert('Pacjent o podanym numerze PESEL istnieje już w bazie.');
+        alert('Pacjent o podanym numerze PESEL już istnieje.');
         return;
     }
 
@@ -778,22 +795,22 @@ function renderHome() {
 
 /* ==================================================
    3. PANEL ZARZĄDZANIA (KIEROWNIK / ASYSTENT)
-      Brak Raportów i osobnego Archiwum; checkbox Pokaż zarchiwizowane
+      Zakładka Zarządzanie, checkbox Pokaż zarchiwizowane,
+      wspólny formularz Dodaj nowego / Aktualizuj
 ================================================== */
 
 function renderManagementView(entityType) {
     const isDoc = entityType === 'doctors';
-    const title = isDoc ? 'Zarządzanie — Lekarze' : 'Zarządzanie — Pacjenci';
+    const subtitle = isDoc ? 'Lekarze' : 'Pacjenci';
 
     el('app').innerHTML = `
-        <section class="panel">
-            <div class="toolbar">
-                <h2 style="margin:0">${title}</h2>
-                <button onclick="renderEntityForm('${entityType}', null)">Dodaj nowego</button>
+        <section class="panel" data-view="management" data-entity="${entityType}">
+            <div class="tabs">
+                <button type="button">Zarządzanie (${subtitle})</button>
             </div>
 
             <div class="toolbar">
-                <div class="toolbar-controls">
+                <div class="toolbar-fields">
                     <div>
                         <label style="margin-top:0">Szukaj (Imię i nazwisko, ID, Specjalizacja)</label>
                         <input id="mgmtSearch" placeholder="Wpisz frazę..." oninput="renderManagementList('${entityType}')">
@@ -807,9 +824,12 @@ function renderManagementView(entityType) {
                         </select>
                     </div>
                 </div>
+                <div>
+                    <button type="button" onclick="renderEntityForm('${entityType}', null)">Dodaj nowego</button>
+                </div>
             </div>
 
-            <label class="checkbox-row">
+            <label class="checkbox-filter">
                 <input type="checkbox" id="showArchived" onchange="renderManagementList('${entityType}')">
                 Pokaż zarchiwizowane
             </label>
@@ -859,8 +879,9 @@ function renderManagementList(entityType) {
                     <div class="muted">${meta}</div>
                 </div>
                 <div class="row-actions">
-                    <button class="secondary sm" onclick="renderEntityForm('${entityType}', '${id}')">Aktualizuj</button>
-                    <button class="${item.archiwum ? 'success' : 'danger'} sm"
+                    <button type="button" class="secondary sm" onclick="renderEntityForm('${entityType}', '${id}')">Aktualizuj</button>
+                    <button type="button"
+                            class="${item.archiwum ? 'success' : 'danger'} sm"
                             onclick="toggleArchive('${entityType}', '${id}')">
                         ${item.archiwum ? 'Przywróć' : 'Archiwizuj'}
                     </button>
@@ -878,15 +899,17 @@ function toggleArchive(entityType, id) {
     renderManagementList(entityType);
 }
 
-/* Uniwersalny komponent formularza wspólny dla [Dodaj nowego] i [Aktualizuj] */
+/* Uniwersalny komponent formularza dla [Dodaj nowego] oraz [Aktualizuj] */
 function renderEntityForm(entityType, id) {
     const isDoc = entityType === 'doctors';
     const record = id ? (isDoc ? getDoctor(id) : getPatient(id)) : {};
-    const heading = id ? `Aktualizuj (${id})` : `Dodaj nowego ${isDoc ? 'lekarza' : 'pacjenta'}`;
+    const title = id
+        ? `Aktualizuj dane (${id})`
+        : `Dodaj nowego ${isDoc ? 'lekarza' : 'pacjenta'}`;
 
     el('app').innerHTML = `
-        <section class="panel" data-form-entity="${entityType}" data-id="${esc(id || '')}">
-            <h2>${esc(heading)}</h2>
+        <section class="panel" data-component="entity-form" data-entity="${entityType}" data-id="${esc(id || '')}">
+            <h2>${esc(title)}</h2>
             <form onsubmit="saveEntityForm(event, '${entityType}', '${id || ''}')">
                 <div class="form-grid">
                     <div>
@@ -922,7 +945,7 @@ function renderEntityForm(entityType, id) {
                     </div>
                 </div>
                 <div class="form-actions">
-                    <button type="submit">${id ? 'Zapisz zmiany' : 'Dodaj rekord'}</button>
+                    <button type="submit">${id ? 'Zapisz zmiany' : 'Dodaj'}</button>
                     <button type="button" class="secondary" onclick="renderManagementView('${entityType}')">Anuluj</button>
                 </div>
             </form>
@@ -960,25 +983,25 @@ function saveEntityForm(e, entityType, id) {
 }
 
 /* ==================================================
-   4. PANEL PACJENTA (WYŁĄCZNIE ZAPIS + HISTORIA)
-      Brak kalendarza i brak listy aktywnych zapisów
+   4. PANEL PACJENTA (ZAPIS BEZ TERMINARZA + HISTORIA)
+      Brak widoku aktywnych/oczekujących zapisów
 ================================================== */
 
-function renderPatientPanel(tab = 'book', confirmMsg = '') {
+function renderPatientPanel(tab = 'book', notice = '') {
     const p = getPatient(currentUser.id_powiazane);
-    const navHtml = `
-        <div class="nav">
-            <button class="${tab === 'book' ? '' : 'secondary'}" onclick="renderPatientPanel('book')">Zapisz się na wizytę</button>
-            <button class="${tab === 'history' ? '' : 'secondary'}" onclick="renderPatientPanel('history')">Historia medyczna</button>
+    const tabsHtml = `
+        <div class="tabs">
+            <button type="button" class="${tab === 'book' ? '' : 'secondary'}" onclick="renderPatientPanel('book')">Zapisz się na wizytę</button>
+            <button type="button" class="${tab === 'history' ? '' : 'secondary'}" onclick="renderPatientPanel('history')">Historia medyczna</button>
         </div>
     `;
 
     if (tab === 'history') {
         el('app').innerHTML = `
             <section class="panel" data-id-pacjenta="${esc(p.id_pacjenta)}">
-                ${navHtml}
+                ${tabsHtml}
                 <h2>Historia medyczna — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
-                ${buildCompactMedicalHistory(p.id_pacjenta)}
+                ${renderCompactHistoryHtml(p.id_pacjenta)}
             </section>
         `;
         return;
@@ -988,12 +1011,12 @@ function renderPatientPanel(tab = 'book', confirmMsg = '') {
 
     el('app').innerHTML = `
         <section class="panel" data-id-pacjenta="${esc(p.id_pacjenta)}">
-            ${navHtml}
+            ${tabsHtml}
             <h2>Zapis na wizytę — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
-            ${confirmMsg ? `<div class="notice">${esc(confirmMsg)}</div>` : ''}
+            ${notice ? `<div class="notice">${esc(notice)}</div>` : ''}
 
             <form onsubmit="submitPatientBooking(event)">
-                <label>Wybierz lekarza *</label>
+                <label for="book_lekarz">Wybierz lekarza *</label>
                 <select id="book_lekarz" required>
                     <option value="">— Wybierz lekarza —</option>
                     ${activeDoctors.map(d => `
@@ -1003,8 +1026,8 @@ function renderPatientPanel(tab = 'book', confirmMsg = '') {
                     `).join('')}
                 </select>
 
-                <label>Powód wizyty *</label>
-                <textarea id="book_powod" required placeholder="Wpisz powód wizyty..."></textarea>
+                <label for="book_powod">Powód wizyty *</label>
+                <textarea id="book_powod" required placeholder="Opisz powód wizyty..."></textarea>
 
                 <div class="form-actions">
                     <button type="submit">Zapisz się na wizytę</button>
@@ -1027,11 +1050,11 @@ function submitPatientBooking(e) {
         status: 'Oczekuje'
     });
     saveDB();
-    renderPatientPanel('book', `Zgłoszenie na wizytę do lekarza ${fullName(doc)} zostało przekazane.`);
+    renderPatientPanel('book', `Zgłoszenie na wizytę do lekarza ${fullName(doc)} zostało zapisane.`);
 }
 
 /* ==================================================
-   5. PANEL LEKARZA (LISTA ZAPISANYCH + OBSŁUGA WIZYTY)
+   5. PANEL LEKARZA (LISTA PACJENTÓW + OBSŁUGA WIZYTY)
 ================================================== */
 
 function renderDoctorPanel() {
@@ -1043,7 +1066,7 @@ function renderDoctorPanel() {
     el('app').innerHTML = `
         <section class="panel" data-id-lekarza="${esc(doc.id_lekarza)}">
             <h2>Panel Lekarza — ${esc(fullName(doc))} <span class="tag">${esc(doc.id_lekarza)}</span> <span class="muted">${esc(doc.specjalizacja)}</span></h2>
-            <h3>Pacjenci zapisani na wizytę</h3>
+            <h3>Zapisani pacjenci do obsługi</h3>
             ${waiting.length ? waiting.map(z => {
                 const p = getPatient(z.id_pacjenta);
                 return `
@@ -1055,12 +1078,12 @@ function renderDoctorPanel() {
                             <div><b>Powód wizyty:</b> ${esc(z.powod_wizyty)}</div>
                         </div>
                         <div class="row-actions">
-                            <button class="sm" onclick="renderVisitForm('${z.id_zapisu}')">Obsłuż wizytę</button>
-                            <button class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Historia medyczna</button>
+                            <button type="button" class="sm" onclick="renderVisitForm('${z.id_zapisu}')">Obsłuż wizytę</button>
+                            <button type="button" class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Historia medyczna</button>
                         </div>
                     </div>
                 `;
-            }).join('') : '<p class="muted">Brak zapisanych pacjentów oczekujących na wizytę.</p>'}
+            }).join('') : '<p class="muted">Brak zapisanych pacjentów.</p>'}
         </section>
     `;
 }
@@ -1071,9 +1094,9 @@ function renderDoctorPatientHistory(idPacjenta) {
         <section class="panel" data-id-pacjenta="${esc(p.id_pacjenta)}">
             <div class="toolbar">
                 <h2 style="margin:0">Historia medyczna — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
-                <button class="secondary sm" onclick="renderDoctorPanel()">Powrót do listy pacjentów</button>
+                <button type="button" class="secondary sm" onclick="renderDoctorPanel()">Powrót do listy pacjentów</button>
             </div>
-            ${buildCompactMedicalHistory(idPacjenta)}
+            ${renderCompactHistoryHtml(idPacjenta)}
         </section>
     `;
 }
@@ -1081,36 +1104,37 @@ function renderDoctorPatientHistory(idPacjenta) {
 function renderVisitForm(idZapisu) {
     const z = db.zapisy.find(x => x.id_zapisu === idZapisu);
     const p = getPatient(z.id_pacjenta);
+    const draftVisitId = nextId('W');
     rxSeq = 0;
     labSeq = 0;
 
     el('app').innerHTML = `
-        <section class="panel" data-id-zapisu="${esc(z.id_zapisu)}" data-id-pacjenta="${esc(p.id_pacjenta)}">
+        <section class="panel" data-id-wizyty="${esc(draftVisitId)}" data-id-zapisu="${esc(z.id_zapisu)}" data-id-pacjenta="${esc(p.id_pacjenta)}">
             <div class="toolbar">
                 <div>
-                    <h2 style="margin:0">Obsługa wizyty — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+                    <h2 style="margin:0">Obsługa wizyty <span class="tag">${esc(draftVisitId)}</span> — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
                     <div class="muted">Zapis: ${esc(z.id_zapisu)} · PESEL: ${esc(p.pesel)} · Powód: <b>${esc(z.powod_wizyty)}</b></div>
                 </div>
-                <button class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Historia pacjenta</button>
+                <button type="button" class="secondary sm" onclick="renderDoctorPatientHistory('${p.id_pacjenta}')">Historia pacjenta</button>
             </div>
 
-            <form onsubmit="saveVisit(event, '${z.id_zapisu}')">
-                <!-- ZINTEGROWANY OBOWIĄZKOWY BLOK: WYWIAD + DIAGNOZA -->
+            <form onsubmit="saveVisit(event, '${z.id_zapisu}', '${draftVisitId}')">
+                <!-- JEDEN OBOWIĄZKOWY, ZINTEGROWANY BLOK: WYWIAD + DIAGNOZA -->
                 <div class="integrated-block">
-                    <h3>Wywiad i Diagnoza <span class="tag">BLOK OBOWIĄZKOWY</span></h3>
-                    <label>Wywiad *</label>
-                    <textarea id="v_wywiad" class="large" required placeholder="Wywiad lekarski, opis zgłaszanych dolegliwości i badania..."></textarea>
+                    <h3>Wywiad i Diagnoza <span class="tag">OBOWIĄZKOWE</span></h3>
+                    <label for="v_wywiad">Wywiad *</label>
+                    <textarea id="v_wywiad" class="large" required placeholder="Wywiad lekarski, badanie, zgłoszone objawy..."></textarea>
 
-                    <label>Diagnoza *</label>
+                    <label for="v_diagnoza">Diagnoza *</label>
                     <textarea id="v_diagnoza" required placeholder="Rozpoznanie kliniczne..."></textarea>
 
                     <div class="form-grid">
                         <div>
-                            <label>Kod ICD-10</label>
+                            <label for="v_icd">Kod ICD-10</label>
                             <input id="v_icd" placeholder="np. I10, J00">
                         </div>
                         <div>
-                            <label>Zalecenia</label>
+                            <label for="v_zalecenia">Zalecenia</label>
                             <input id="v_zalecenia" placeholder="np. kontrola, nawodnienie">
                         </div>
                     </div>
@@ -1119,7 +1143,7 @@ function renderVisitForm(idZapisu) {
                 <!-- OSOBNY OPCJONALNY MODUŁ: RECEPTY -->
                 <div class="optional-module">
                     <div class="toolbar" style="margin-bottom:6px">
-                        <h3 style="margin:0">Recepty <span class="muted">(opcjonalne · tabela: recepty)</span></h3>
+                        <h3 style="margin:0">Recepty <span class="muted">(opcjonalne · FK: id_wizyty = ${esc(draftVisitId)})</span></h3>
                         <button type="button" class="secondary sm" onclick="addRxRow()">+ Dodaj receptę</button>
                     </div>
                     <div id="rxContainer"></div>
@@ -1128,7 +1152,7 @@ function renderVisitForm(idZapisu) {
                 <!-- OSOBNY OPCJONALNY MODUŁ: ZLECENIA BADAŃ -->
                 <div class="optional-module">
                     <div class="toolbar" style="margin-bottom:6px">
-                        <h3 style="margin:0">Zlecenia badań <span class="muted">(opcjonalne · tabela: zlecenia_badan)</span></h3>
+                        <h3 style="margin:0">Zlecenia badań <span class="muted">(opcjonalne · FK: id_wizyty = ${esc(draftVisitId)})</span></h3>
                         <button type="button" class="secondary sm" onclick="addLabRow()">+ Dodaj zlecenie</button>
                     </div>
                     <div id="labContainer"></div>
@@ -1204,10 +1228,9 @@ function addLabRow() {
     `);
 }
 
-function saveVisit(e, idZapisu) {
+function saveVisit(e, idZapisu, idWizyty) {
     e.preventDefault();
     const z = db.zapisy.find(x => x.id_zapisu === idZapisu);
-    const idWizyty = nextId('W');
     const today = new Date().toISOString().slice(0, 10);
 
     db.wizyty.push({
@@ -1257,10 +1280,10 @@ function saveVisit(e, idZapisu) {
 }
 
 /* ==================================================
-   6. KOMPAKTOWA HISTORIA MEDYCZNA (WSPÓŁDZIELONA)
+   6. WSPÓŁDZIELONA, KOMPAKTOWA HISTORIA MEDYCZNA
 ================================================== */
 
-function buildCompactMedicalHistory(idPacjenta) {
+function renderCompactHistoryHtml(idPacjenta) {
     const visits = db.wizyty
         .filter(v => v.id_pacjenta === idPacjenta)
         .sort((a, b) => b.data_wizyty.localeCompare(a.data_wizyty) || b.id_wizyty.localeCompare(a.id_wizyty));
@@ -1274,18 +1297,18 @@ function buildCompactMedicalHistory(idPacjenta) {
         const rxs = db.recepty.filter(r => r.id_wizyty === v.id_wizyty);
         const labs = db.zlecenia_badan.filter(l => l.id_wizyty === v.id_wizyty);
 
-        return `<article class="visit-item" data-id-wizyty="${esc(v.id_wizyty)}" data-id-lekarza="${esc(v.id_lekarza)}">` +
+        return `<article class="visit-card" data-id-wizyty="${esc(v.id_wizyty)}" data-id-lekarza="${esc(v.id_lekarza)}">` +
             `<div class="visit-head">` +
                 `<span><b>${esc(v.id_wizyty)}</b> · ${esc(v.data_wizyty)} · Lekarz: <b>${esc(fullName(doc))}</b> (${esc(doc?.specjalizacja || '—')}, ${esc(v.id_lekarza)})</span>` +
                 `<span>Powód: ${esc(v.powod_wizyty)}</span>` +
             `</div>` +
             `<div class="visit-body">` +
-                `<div class="h-row"><b>Wywiad:</b> ${esc(v.wywiad)}</div>` +
-                `<div class="h-row"><b>Diagnoza:</b> ${esc(v.diagnoza)}${v.kod_icd10 ? ` [${esc(v.kod_icd10)}]` : ''}${v.zalecenia ? ` · <b>Zalecenia:</b> ${esc(v.zalecenia)}` : ''}</div>` +
-                `<div class="h-row"><b>Recepty (${rxs.length}):</b>${rxs.length ? '' : ' Brak'}` +
+                `<div class="h-line"><b>Wywiad:</b> ${esc(v.wywiad)}</div>` +
+                `<div class="h-line"><b>Diagnoza:</b> ${esc(v.diagnoza)}${v.kod_icd10 ? ` [${esc(v.kod_icd10)}]` : ''}${v.zalecenia ? ` · <b>Zalecenia:</b> ${esc(v.zalecenia)}` : ''}</div>` +
+                `<div class="h-line"><b>Recepty (${rxs.length}):</b>${rxs.length ? '' : ' Brak'}` +
                     rxs.map(r => `<div class="h-sub" data-id-recepty="${esc(r.id_recepty)}">[${esc(r.id_recepty)}] <b>${esc(r.nazwa_leku)}</b> — ${esc(r.dawkowanie)}${r.ilosc_opakowan ? ` (${esc(r.ilosc_opakowan)})` : ''}${r.uwagi ? ` · ${esc(r.uwagi)}` : ''}</div>`).join('') +
                 `</div>` +
-                `<div class="h-row"><b>Zlecenia (${labs.length}):</b>${labs.length ? '' : ' Brak'}` +
+                `<div class="h-line"><b>Zlecenia (${labs.length}):</b>${labs.length ? '' : ' Brak'}` +
                     labs.map(l => `<div class="h-sub" data-id-zlecenia="${esc(l.id_zlecenia)}">[${esc(l.id_zlecenia)}] <b>${esc(l.rodzaj_badania)}</b> (${esc(l.laboratorium)}) — <b>${esc(l.status)}</b>${l.uwagi_lekarza ? ` · Uwagi: ${esc(l.uwagi_lekarza)}` : ''}${l.status === 'Zrealizowane' ? ` · <b>Wynik:</b> ${esc(l.wynik)}${l.jednostki_zakres ? ` (norma: ${esc(l.jednostki_zakres)})` : ''}${l.opis_wyniku ? ` — ${esc(l.opis_wyniku)}` : ''}` : ''}</div>`).join('') +
                 `</div>` +
             `</div>` +
@@ -1301,7 +1324,7 @@ function renderLabPanel() {
     const activeOrders = db.zlecenia_badan.filter(z => z.status === 'Oczekuje');
 
     el('app').innerHTML = `
-        <section class="panel">
+        <section class="panel" data-view="lab-orders">
             <h2>Panel Laboranta — Oczekujące zlecenia badań</h2>
             ${activeOrders.length ? activeOrders.map(z => {
                 const p = getPatient(z.id_pacjenta);
@@ -1318,11 +1341,11 @@ function renderLabPanel() {
                             </div>
                         </div>
                         <div class="row-actions">
-                            <button class="sm" onclick="renderLabFulfillForm('${z.id_zlecenia}')">Realizuj</button>
+                            <button type="button" class="sm" onclick="renderLabFulfillForm('${z.id_zlecenia}')">Realizuj</button>
                         </div>
                     </div>
                 `;
-            }).join('') : '<p class="muted">Brak oczekujących zleceń do realizacji.</p>'}
+            }).join('') : '<p class="muted">Brak oczekujących zleceń badań.</p>'}
         </section>
     `;
 }
@@ -1337,7 +1360,7 @@ function renderLabFulfillForm(idZlecenia) {
         <section class="panel" data-id-zlecenia="${esc(z.id_zlecenia)}" data-id-wizyty="${esc(z.id_wizyty)}" data-id-pacjenta="${esc(p.id_pacjenta)}">
             <div class="toolbar">
                 <h2 style="margin:0">Realizacja zlecenia <span class="tag">${esc(z.id_zlecenia)}</span></h2>
-                <button class="secondary sm" onclick="renderLabPanel()">Powrót do listy</button>
+                <button type="button" class="secondary sm" onclick="renderLabPanel()">Powrót do listy</button>
             </div>
 
             <div class="detail-grid">
@@ -1363,13 +1386,13 @@ function renderLabFulfillForm(idZlecenia) {
             </div>
 
             <form onsubmit="saveLabResult(event, '${z.id_zlecenia}')">
-                <label>Wynik badania *</label>
+                <label for="lr_wynik">Wynik badania *</label>
                 <textarea id="lr_wynik" required placeholder="Wprowadź uzyskane wartości..."></textarea>
 
-                <label>Jednostki i zakres referencyjny</label>
+                <label for="lr_zakres">Jednostki i zakres referencyjny</label>
                 <input id="lr_zakres" placeholder="np. mg/l; norma 0–5">
 
-                <label>Opis wyniku</label>
+                <label for="lr_opis">Opis wyniku</label>
                 <textarea id="lr_opis" placeholder="Interpretacja / uwagi laboranta..."></textarea>
 
                 <div class="form-actions">
