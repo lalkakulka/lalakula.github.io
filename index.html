@@ -6,8 +6,8 @@
 <title>System Przychodni</title>
 <style>
 :root {
-    --primary: #1d4e78;
-    --primary-soft: #e9f2f9;
+    --primary: #6987b5;
+    --primary-soft: #e3f2fd;
     --border: #ccd6e0;
     --bg: #f3f5f8;
     --surface: #ffffff;
@@ -289,9 +289,7 @@ textarea.large {
     margin-bottom: 4px;
 }
 
-/* ==================================================
-   KOMPAKTOWA HISTORIA MEDYCZNA (TIGHT LAYOUT)
-================================================== */
+/* KOMPAKTOWA HISTORIA MEDYCZNA */
 .history-list {
     display: flex;
     flex-direction: column;
@@ -374,75 +372,22 @@ textarea.large {
 
 <script>
 /* ==================================================
-   1. SYMULACJA RELACYJNEJ BAZY DANYCH (JSON)
+1. SYMULACJA RELACYJNEJ BAZY DANYCH (JSON)
 ================================================== */
 
-const STORAGE_KEY = 'przychodnia_mockup_rel_v3';
+const STORAGE_KEY = 'przychodnia_mockup_rel_v4';
 
 const seedDB = {
     pacjenci: [
-        {
-            id_pacjenta: 'P101',
-            imie: 'Jan',
-            nazwisko: 'Kowalski',
-            pesel: '88031412345',
-            telefon: '500 111 222',
-            email: 'jan.kowalski@example.com',
-            adres: 'Wrocław, ul. Leśna 4',
-            archiwum: false
-        },
-        {
-            id_pacjenta: 'P102',
-            imie: 'Anna',
-            nazwisko: 'Nowak',
-            pesel: '92082112345',
-            telefon: '500 333 444',
-            email: 'anna.nowak@example.com',
-            adres: 'Wrocław, ul. Polna 8',
-            archiwum: false
-        },
-        {
-            id_pacjenta: 'P103',
-            imie: 'Tomasz',
-            nazwisko: 'Lis',
-            pesel: '75021012345',
-            telefon: '500 555 666',
-            email: 'tomasz.lis@example.com',
-            adres: 'Wrocław, ul. Ogrodowa 2',
-            archiwum: true
-        }
+        { id_pacjenta: 'P101', imie: 'Jan', nazwisko: 'Kowalski', pesel: '88031412345', telefon: '500 111 222', email: 'jan.kowalski@example.com', adres: 'Wrocław, ul. Leśna 4', archiwum: false },
+        { id_pacjenta: 'P102', imie: 'Anna', nazwisko: 'Nowak', pesel: '92082112345', telefon: '500 333 444', email: 'anna.nowak@example.com', adres: 'Wrocław, ul. Polna 8', archiwum: false },
+        { id_pacjenta: 'P103', imie: 'Tomasz', nazwisko: 'Lis', pesel: '75021012345', telefon: '500 555 666', email: 'tomasz.lis@example.com', adres: 'Wrocław, ul. Ogrodowa 2', archiwum: true }
     ],
-
     lekarze: [
-        {
-            id_lekarza: 'L201',
-            imie: 'Piotr',
-            nazwisko: 'Wiśniewski',
-            specjalizacja: 'Internista',
-            telefon: '600 111 222',
-            email: 'p.wisniewski@przychodnia.pl',
-            archiwum: false
-        },
-        {
-            id_lekarza: 'L202',
-            imie: 'Maria',
-            nazwisko: 'Zielińska',
-            specjalizacja: 'Kardiolog',
-            telefon: '600 333 444',
-            email: 'm.zielinska@przychodnia.pl',
-            archiwum: false
-        },
-        {
-            id_lekarza: 'L203',
-            imie: 'Katarzyna',
-            nazwisko: 'Wójcik',
-            specjalizacja: 'Dermatolog',
-            telefon: '600 555 666',
-            email: 'k.wojcik@przychodnia.pl',
-            archiwum: true
-        }
+        { id_lekarza: 'L201', imie: 'Piotr', nazwisko: 'Wiśniewski', specjalizacja: 'Internista', telefon: '600 111 222', email: 'p.wisniewski@przychodnia.pl', archiwum: false },
+        { id_lekarza: 'L202', imie: 'Maria', nazwisko: 'Zielińska', specjalizacja: 'Kardiolog', telefon: '600 333 444', email: 'm.zielinska@przychodnia.pl', archiwum: false },
+        { id_lekarza: 'L203', imie: 'Katarzyna', nazwisko: 'Wójcik', specjalizacja: 'Dermatolog', telefon: '600 555 666', email: 'k.wojcik@przychodnia.pl', archiwum: true }
     ],
-
     uzytkownicy: [
         { id_uzytkownika: 'U01', login: 'kierownik', haslo: 'admin1', rola: 'manager', id_powiazane: null },
         { id_uzytkownika: 'U02', login: 'asystent', haslo: 'asyst1', rola: 'assistant', id_powiazane: null },
@@ -450,124 +395,23 @@ const seedDB = {
         { id_uzytkownika: 'U04', login: 'laborant', haslo: 'labor1', rola: 'lab', id_powiazane: null },
         { id_uzytkownika: 'U05', login: 'jan', haslo: 'pacjent1', rola: 'patient', id_powiazane: 'P101' }
     ],
-
-    // Zapisy na wizyty — bez kalendarza i godzin
     zapisy: [
-        {
-            id_zapisu: 'ZAP401',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L201',
-            powod_wizyty: 'Nawracające bóle głowy i podwyższone ciśnienie',
-            status: 'Oczekuje'
-        },
-        {
-            id_zapisu: 'ZAP402',
-            id_pacjenta: 'P102',
-            id_lekarza: 'L201',
-            powod_wizyty: 'Uporczywy kaszel od 5 dni, stan podgorączkowy',
-            status: 'Oczekuje'
-        }
+        { id_zapisu: 'ZAP401', id_pacjenta: 'P101', id_lekarza: 'L201', powod_wizyty: 'Nawracające bóle głowy i podwyższone ciśnienie', status: 'Oczekuje' },
+        { id_zapisu: 'ZAP402', id_pacjenta: 'P102', id_lekarza: 'L201', powod_wizyty: 'Uporczywy kaszel od 5 dni, stan podgorączkowy', status: 'Oczekuje' }
     ],
-
     wizyty: [
-        {
-            id_wizyty: 'W501',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L202',
-            data_wizyty: '2026-11-12',
-            powod_wizyty: 'Bóle głowy i zawroty',
-            wywiad: 'Pacjent zgłasza okresowe bóle głowy rano oraz pomiary ciśnienia 150/95 mmHg.',
-            diagnoza: 'Nadciśnienie tętnicze samoistne',
-            kod_icd10: 'I10',
-            zalecenia: 'Codzienny pomiar ciśnienia, dieta z ograniczeniem sodu.'
-        },
-        {
-            id_wizyty: 'W488',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L201',
-            data_wizyty: '2026-06-04',
-            powod_wizyty: 'Infekcja górnych dróg oddechowych',
-            wywiad: 'Kaszel mokry, katar i temperatura 37.8°C od 3 dni. Osłuchowo czysto.',
-            diagnoza: 'Ostre zapalenie nosa i gardła',
-            kod_icd10: 'J00',
-            zalecenia: 'Odpoczynek, nawodnienie, kontrola w razie nasilenia objawów.'
-        },
-        {
-            id_wizyty: 'W472',
-            id_pacjenta: 'P102',
-            id_lekarza: 'L201',
-            data_wizyty: '2026-10-19',
-            powod_wizyty: 'Ból gardła i osłabienie',
-            wywiad: 'Pacjentka zgłasza silny ból gardła przy przełykaniu oraz osłabienie od 2 dni.',
-            diagnoza: 'Ostre zapalenie gardła',
-            kod_icd10: 'J02.9',
-            zalecenia: 'Nawadnianie, leczenie objawowe.'
-        }
+        { id_wizyty: 'W501', id_pacjenta: 'P101', id_lekarza: 'L202', data_wizyty: '2026-11-12', powod_wizyty: 'Bóle głowy i zawroty', wywiad: 'Pacjent zgłasza okresowe bóle głowy rano oraz pomiary ciśnienia 150/95 mmHg.', diagnoza: 'Nadciśnienie tętnicze samoistne', kod_icd10: 'I10', zalecenia: 'Codzienny pomiar ciśnienia, dieta z ograniczeniem sodu.' },
+        { id_wizyty: 'W488', id_pacjenta: 'P101', id_lekarza: 'L201', data_wizyty: '2026-06-04', powod_wizyty: 'Infekcja górnych dróg oddechowych', wywiad: 'Kaszel mokry, katar i temperatura 37.8°C od 3 dni. Osłuchowo czysto.', diagnoza: 'Ostre zapalenie nosa i gardła', kod_icd10: 'J00', zalecenia: 'Odpoczynek, nawodnienie, kontrola w razie nasilenia objawów.' },
+        { id_wizyty: 'W472', id_pacjenta: 'P102', id_lekarza: 'L201', data_wizyty: '2026-10-19', powod_wizyty: 'Ból gardła i osłabienie', wywiad: 'Pacjentka zgłasza silny ból gardła przy przełykaniu oraz osłabienie od 2 dni.', diagnoza: 'Ostre zapalenie gardła', kod_icd10: 'J02.9', zalecenia: 'Nawadnianie, leczenie objawowe.' }
     ],
-
     recepty: [
-        {
-            id_recepty: 'R601',
-            id_wizyty: 'W501',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L202',
-            nazwa_leku: 'Amlodypina 5 mg',
-            dawkowanie: '1 tabletka rano',
-            ilosc_opakowan: '2 op. (30 tabl.)',
-            uwagi: 'Przyjmować o stałej porze'
-        },
-        {
-            id_recepty: 'R602',
-            id_wizyty: 'W488',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L201',
-            nazwa_leku: 'Paracetamol 500 mg',
-            dawkowanie: '1–2 tabl. co 6 godz. doraźnie',
-            ilosc_opakowan: '1 op.',
-            uwagi: 'Maks. 4 g/dobę'
-        }
+        { id_recepty: 'R601', id_wizyty: 'W501', id_pacjenta: 'P101', id_lekarza: 'L202', nazwa_leku: 'Amlodypina 5 mg', dawkowanie: '1 tabletka rano', ilosc_opakowan: '2 op. (30 tabl.)', uwagi: 'Przyjmować o stałej porze' },
+        { id_recepty: 'R602', id_wizyty: 'W488', id_pacjenta: 'P101', id_lekarza: 'L201', nazwa_leku: 'Paracetamol 500 mg', dawkowanie: '1–2 tabl. co 6 godz. doraźnie', ilosc_opakowan: '1 op.', uwagi: 'Maks. 4 g/dobę' }
     ],
-
     zlecenia_badan: [
-        {
-            id_zlecenia: 'Z301',
-            id_wizyty: 'W501',
-            id_pacjenta: 'P101',
-            id_lekarza: 'L202',
-            rodzaj_badania: 'Morfologia krwi + Lipidogram',
-            laboratorium: 'Laboratorium Centralne',
-            uwagi_lekarza: 'Pobranie na czczo',
-            status: 'Oczekuje',
-            wynik: '',
-            jednostki_zakres: '',
-            opis_wyniku: ''
-        },
-        {
-            id_zlecenia: 'Z302',
-            id_wizyty: 'W472',
-            id_pacjenta: 'P102',
-            id_lekarza: 'L201',
-            rodzaj_badania: 'CRP ilościowe',
-            laboratorium: 'Laboratorium Centralne',
-            uwagi_lekarza: 'Ocena stanu zapalnego',
-            status: 'Zrealizowane',
-            wynik: '4.1 mg/l',
-            jednostki_zakres: '0–5 mg/l',
-            opis_wyniku: 'Wynik w granicach normy.'
-        },
-        {
-            id_zlecenia: 'Z303',
-            id_wizyty: 'W472',
-            id_pacjenta: 'P102',
-            id_lekarza: 'L201',
-            rodzaj_badania: 'Wymaz z gardła',
-            laboratorium: 'Laboratorium Diagnostyczne',
-            uwagi_lekarza: 'Wykluczenie zakażenia paciorkowcem',
-            status: 'Oczekuje',
-            wynik: '',
-            jednostki_zakres: '',
-            opis_wyniku: ''
-        }
+        { id_zlecenia: 'Z301', id_wizyty: 'W501', id_pacjenta: 'P101', id_lekarza: 'L202', rodzaj_badania: 'Morfologia krwi + Lipidogram', laboratorium: 'Laboratorium Centralne', uwagi_lekarza: 'Pobranie na czczo', status: 'Oczekuje', wynik: '', jednostki_zakres: '', opis_wyniku: '' },
+        { id_zlecenia: 'Z302', id_wizyty: 'W472', id_pacjenta: 'P102', id_lekarza: 'L201', rodzaj_badania: 'CRP ilościowe', laboratorium: 'Laboratorium Centralne', uwagi_lekarza: 'Ocena stanu zapalnego', status: 'Zrealizowane', wynik: '4.1 mg/l', jednostki_zakres: '0–5 mg/l', opis_wyniku: 'Wynik w granicach normy.' },
+        { id_zlecenia: 'Z303', id_wizyty: 'W472', id_pacjenta: 'P102', id_lekarza: 'L201', rodzaj_badania: 'Wymaz z gardła', laboratorium: 'Laboratorium Diagnostyczne', uwagi_lekarza: 'Wykluczenie zakażenia paciorkowcem', status: 'Oczekuje', wynik: '', jednostki_zakres: '', opis_wyniku: '' }
     ]
 };
 
@@ -632,8 +476,7 @@ function renderSessionBar() {
 }
 
 /* ==================================================
-   2. EKRAN STARTOWY: LOGOWANIE I REJESTRACJA PACJENTA
-      (Brak trybu Gość)
+2. EKRAN STARTOWY: LOGOWANIE I REJESTRACJA PACJENTA
 ================================================== */
 
 function renderLogin() {
@@ -794,9 +637,7 @@ function renderHome() {
 }
 
 /* ==================================================
-   3. PANEL ZARZĄDZANIA (KIEROWNIK / ASYSTENT)
-      Zakładka Zarządzanie, checkbox Pokaż zarchiwizowane,
-      wspólny formularz Dodaj nowego / Aktualizuj
+3. PANEL ZARZĄDZANIA (KIEROWNIK / ASYSTENT)
 ================================================== */
 
 function renderManagementView(entityType) {
@@ -894,12 +735,18 @@ function renderManagementList(entityType) {
 function toggleArchive(entityType, id) {
     const item = entityType === 'doctors' ? getDoctor(id) : getPatient(id);
     if (!item) return;
+
+    // Okienko dialogowe do weryfikacji decyzji
+    const actionText = item.archiwum ? 'przywrócić' : 'zarchiwizować';
+    if (!confirm(`Czy na pewno chcesz ${actionText} ten rekord?`)) {
+        return;
+    }
+
     item.archiwum = !item.archiwum;
     saveDB();
     renderManagementList(entityType);
 }
 
-/* Uniwersalny komponent formularza dla [Dodaj nowego] oraz [Aktualizuj] */
 function renderEntityForm(entityType, id) {
     const isDoc = entityType === 'doctors';
     const record = id ? (isDoc ? getDoctor(id) : getPatient(id)) : {};
@@ -983,8 +830,7 @@ function saveEntityForm(e, entityType, id) {
 }
 
 /* ==================================================
-   4. PANEL PACJENTA (ZAPIS BEZ TERMINARZA + HISTORIA)
-      Brak widoku aktywnych/oczekujących zapisów
+4. PANEL PACJENTA (ZAPIS + HISTORIA + AKTUALIZACJA DANYCH)
 ================================================== */
 
 function renderPatientPanel(tab = 'book', notice = '') {
@@ -993,6 +839,7 @@ function renderPatientPanel(tab = 'book', notice = '') {
         <div class="tabs">
             <button type="button" class="${tab === 'book' ? '' : 'secondary'}" onclick="renderPatientPanel('book')">Zapisz się na wizytę</button>
             <button type="button" class="${tab === 'history' ? '' : 'secondary'}" onclick="renderPatientPanel('history')">Historia medyczna</button>
+            <button type="button" class="${tab === 'edit' ? '' : 'secondary'}" onclick="renderPatientPanel('edit')">Aktualizuj dane</button>
         </div>
     `;
 
@@ -1002,6 +849,46 @@ function renderPatientPanel(tab = 'book', notice = '') {
                 ${tabsHtml}
                 <h2>Historia medyczna — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
                 ${renderCompactHistoryHtml(p.id_pacjenta)}
+            </section>
+        `;
+        return;
+    }
+
+    // Nowa zakładka edycji własnych danych dla Pacjenta
+    if (tab === 'edit') {
+        el('app').innerHTML = `
+            <section class="panel" data-id-pacjenta="${esc(p.id_pacjenta)}">
+                ${tabsHtml}
+                <h2>Aktualizuj swoje dane — ${esc(fullName(p))} <span class="tag">${esc(p.id_pacjenta)}</span></h2>
+                ${notice ? `<div class="notice">${esc(notice)}</div>` : ''}
+                
+                <form onsubmit="savePatientOwnData(event)">
+                    <div class="form-grid">
+                        <div>
+                            <label>Imię *</label>
+                            <input id="p_edit_imie" required value="${esc(p.imie || '')}">
+                        </div>
+                        <div>
+                            <label>Nazwisko *</label>
+                            <input id="p_edit_nazwisko" required value="${esc(p.nazwisko || '')}">
+                        </div>
+                        <div>
+                            <label>Telefon</label>
+                            <input id="p_edit_tel" value="${esc(p.telefon || '')}">
+                        </div>
+                        <div>
+                            <label>E-mail *</label>
+                            <input id="p_edit_email" type="email" required value="${esc(p.email || '')}">
+                        </div>
+                        <div>
+                            <label>Adres</label>
+                            <input id="p_edit_adres" value="${esc(p.adres || '')}">
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit">Zapisz zmiany</button>
+                    </div>
+                </form>
             </section>
         `;
         return;
@@ -1037,6 +924,19 @@ function renderPatientPanel(tab = 'book', notice = '') {
     `;
 }
 
+function savePatientOwnData(e) {
+    e.preventDefault();
+    const p = getPatient(currentUser.id_powiazane);
+    p.imie = el('p_edit_imie').value.trim();
+    p.nazwisko = el('p_edit_nazwisko').value.trim();
+    p.telefon = el('p_edit_tel').value.trim();
+    p.email = el('p_edit_email').value.trim();
+    p.adres = el('p_edit_adres').value.trim();
+    
+    saveDB();
+    renderPatientPanel('edit', 'Twoje dane zostały pomyślnie zaktualizowane.');
+}
+
 function submitPatientBooking(e) {
     e.preventDefault();
     const idLekarza = el('book_lekarz').value;
@@ -1054,7 +954,7 @@ function submitPatientBooking(e) {
 }
 
 /* ==================================================
-   5. PANEL LEKARZA (LISTA PACJENTÓW + OBSŁUGA WIZYTY)
+5. PANEL LEKARZA (LISTA PACJENTÓW + OBSŁUGA WIZYTY)
 ================================================== */
 
 function renderDoctorPanel() {
@@ -1119,7 +1019,6 @@ function renderVisitForm(idZapisu) {
             </div>
 
             <form onsubmit="saveVisit(event, '${z.id_zapisu}', '${draftVisitId}')">
-                <!-- JEDEN OBOWIĄZKOWY, ZINTEGROWANY BLOK: WYWIAD + DIAGNOZA -->
                 <div class="integrated-block">
                     <h3>Wywiad i Diagnoza <span class="tag">OBOWIĄZKOWE</span></h3>
                     <label for="v_wywiad">Wywiad *</label>
@@ -1140,7 +1039,6 @@ function renderVisitForm(idZapisu) {
                     </div>
                 </div>
 
-                <!-- OSOBNY OPCJONALNY MODUŁ: RECEPTY -->
                 <div class="optional-module">
                     <div class="toolbar" style="margin-bottom:6px">
                         <h3 style="margin:0">Recepty <span class="muted">(opcjonalne · FK: id_wizyty = ${esc(draftVisitId)})</span></h3>
@@ -1149,7 +1047,6 @@ function renderVisitForm(idZapisu) {
                     <div id="rxContainer"></div>
                 </div>
 
-                <!-- OSOBNY OPCJONALNY MODUŁ: ZLECENIA BADAŃ -->
                 <div class="optional-module">
                     <div class="toolbar" style="margin-bottom:6px">
                         <h3 style="margin:0">Zlecenia badań <span class="muted">(opcjonalne · FK: id_wizyty = ${esc(draftVisitId)})</span></h3>
@@ -1280,7 +1177,7 @@ function saveVisit(e, idZapisu, idWizyty) {
 }
 
 /* ==================================================
-   6. WSPÓŁDZIELONA, KOMPAKTOWA HISTORIA MEDYCZNA
+6. WSPÓŁDZIELONA, KOMPAKTOWA HISTORIA MEDYCZNA
 ================================================== */
 
 function renderCompactHistoryHtml(idPacjenta) {
@@ -1317,7 +1214,7 @@ function renderCompactHistoryHtml(idPacjenta) {
 }
 
 /* ==================================================
-   7. PANEL LABORANTA (WYŁĄCZNIE ZLECENIA OCZEKUJĄCE)
+7. PANEL LABORANTA (WYŁĄCZNIE ZLECENIA OCZEKUJĄCE)
 ================================================== */
 
 function renderLabPanel() {
